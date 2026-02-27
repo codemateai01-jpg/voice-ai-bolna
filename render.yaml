@@ -1,0 +1,83 @@
+services:
+  - type: web
+    name: voice-ai-bolna
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.prod
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: bolna-voice-orchestrator
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MAX_CONCURRENT_CALLS
+        value: "200"
+      - key: MAX_CONCURRENCY_PER_CAMPAIGN
+        value: "50"
+      - key: MAX_CALLS_PER_MINUTE_PER_CAMPAIGN
+        value: "120"
+      - key: MAX_CALL_DURATION_SECONDS
+        value: "900"
+      - key: MAX_TOKENS_PER_CALL
+        value: "4000"
+      - key: MAX_COST_PER_CALL_USD
+        value: "0.15"
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "15"
+      - key: WEBHOOK_REQUIRE_SIGNATURE
+        value: "true"
+      - key: WEBHOOK_REPLAY_WINDOW_SECONDS
+        value: "300"
+      - key: CIRCUIT_FAILURE_THRESHOLD
+        value: "5"
+      - key: CIRCUIT_RECOVERY_SECONDS
+        value: "10"
+      - key: COST_INPUT_PER_1K_TOKENS_USD
+        value: "0.00059"
+      - key: COST_OUTPUT_PER_1K_TOKENS_USD
+        value: "0.00079"
+      - key: COST_STT_PER_MINUTE_USD
+        value: "0.01"
+      - key: COST_TTS_PER_MINUTE_USD
+        value: "0.03"
+      - key: COST_TELEPHONY_PER_MINUTE_USD
+        value: "0.02"
+      - key: USAGE_DB_PATH
+        value: data/usage.db
+      - key: CONTROL_DB_PATH
+        value: data/control.db
+      - key: API_BEARER_TOKEN
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: OUTBOUND_WEBHOOK_URL
+        sync: false
+      - key: OUTBOUND_WEBHOOK_SECRET
+        sync: false
+      - key: VOBIZ_BASE_URL
+        sync: false
+      - key: VOBIZ_API_KEY
+        sync: false
+      - key: VOBIZ_SIP_DOMAIN
+        sync: false
+      - key: SARVAM_BASE_URL
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_LANGUAGE_CODE
+        value: en-IN
+      - key: CARTESIA_BASE_URL
+        sync: false
+      - key: CARTESIA_API_KEY
+        sync: false
+      - key: CARTESIA_VOICE_ID
+        sync: false
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile

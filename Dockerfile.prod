@@ -1,0 +1,14 @@
+FROM python:3.11-slim AS builder
+WORKDIR /build
+COPY requirements.txt ./
+RUN pip install --upgrade pip && pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+
+FROM python:3.11-slim
+WORKDIR /service
+COPY --from=builder /wheels /wheels
+RUN pip install --no-cache-dir /wheels/*
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+EXPOSE 8000
+CMD ["uvicorn", "app.orchestration.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

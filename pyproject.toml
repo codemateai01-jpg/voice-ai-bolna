@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-ai-bolna"
+version = "0.1.0"
+description = "Production-ready Voice AI orchestration based on Bolna"
+requires-python = ">=3.11"
+
+dependencies = [
+  "bolna>=0.9.0",
+  "fastapi==0.108.0",
+  "uvicorn==0.22.0",
+  "httpx[http2]>=0.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+testpaths = ["app/tests"]
